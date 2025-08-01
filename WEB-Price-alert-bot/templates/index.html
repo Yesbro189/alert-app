@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon"type="Price Alert icon"href="Price Alert.png"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Alert</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('https://ray.so/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fbg-dark.3b248455.jpeg&w=2048&q=100') no-repeat center center fixed;
+            background-size: cover;
+            color: #B7D7C5; /* Text color from Guava theme */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+        }
+
+        h1 {
+            position: absolute;
+            top: 10%;
+            text-align: center;
+            font-size: 2.8rem;
+            margin: 0;
+            color: #FFFFFF; /* Loader color from Guava theme */
+            text-shadow: 0 0 10px #B7D7C5, 0 0 20px #B7D7C5;
+        }
+
+        form {
+            border-radius: 15px;
+            padding: 20px 40px;
+            box-shadow: 0 0 20px #ffffff; /* Selection color from Guava theme */
+            width: 200%;
+            max-width: 600px;
+            text-align: left;
+            margin-top: 200px; /* Space below the header */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: #B7D7C5;
+        }
+
+        select, input[type="number"], input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        select, input[type="number"] {
+            background: #000000; /* Primary background from Guava theme */
+            color: #B7D7C5;
+            outline: none;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border: 2px solid #FFFFFF; /* Loader color from Guava theme */
+            box-shadow: 0 0 10px #FFFFFF;
+        }
+
+        input[type="submit"] {
+            background: #6a00ff; /* Red color from Guava theme */
+            color: #B7D7C5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #B7D7C5;
+        }
+
+        input[type="submit"]:hover {
+            background: #7B4EF8; /* Purple color from Guava theme */
+            box-shadow: 0 0 15px #000000, 0 0 20px #B7D7C5; /* Magenta color */
+        }
+
+        .lock-icon {
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+            color: #FFFFFF; /* Loader color */
+        }
+    </style>
+</head>
+<body>
+    <h1><span class="lock-icon">🔔</span>Set Price Alert</h1> 
+
+    <form action="/set_alert" method="POST">
+        <label for="symbol">Symbol:</label>
+        <select name="symbol" id="symbol" required>
+            <option value="OANDA:EURUSD">EURUSD</option>
+            <option value="OANDA:GBPUSD">GBPUSD</option>
+            <option value="OANDA:USDJPY">USDJPY</option>
+            <option value="BINANCE:BTCUSDT">BTCUSDT</option>
+            <option value="OANDA:XAUUSD">XAUUSD</option>
+            <option value="NSE:NIFTY241219C23900">NIFTY241219C23900</option>
+        </select>
+
+        <label for="alert_price">Alert Price:</label>
+        <input type="number" id="alert_price" name="alert_price" step="any" required>
+
+        <label for="alert_type">Alert Type:</label>
+        <select name="alert_type" id="alert_type" required>
+            <option value="upside">Upside</option>
+            <option value="downside">Downside</option>
+        </select>
+
+        <input type="submit" value="Set Alert">
+    </form>
+</body>
+</html>
